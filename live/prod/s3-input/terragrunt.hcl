@@ -7,14 +7,11 @@ include "env" {
   expose = true
 }
 
-inputs = {
-  bucket_name               = "fiapx-input-prod"
-  lifecycle_expiration_days = 1
-  force_destroy             = false
+locals {
+  env = read_terragrunt_config(find_in_parent_folders("env.hcl")).locals.env
+}
 
-  tags = {
-    Environment = "prod"
-    ManagedBy   = "terragrunt"
-    Project     = "fiapx"
-  }
+inputs = {
+  bucket_name               = "fiapx-input-${local.env}"
+  lifecycle_expiration_days = 1
 }
