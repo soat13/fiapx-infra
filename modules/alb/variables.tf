@@ -36,9 +36,3 @@ variable "autoscaling_group_names" {
   type        = list(string)
   default     = []
 }
-
-variable "service_token" {
-  description = "Shared secret token for X-Service-Token header authentication"
-  type        = string
-  sensitive   = true
-}
