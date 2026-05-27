@@ -7,10 +7,11 @@ remote_state {
   }
 
   config = {
-    bucket  = "fiapx-tfstate"
-    key     = "${path_relative_to_include()}/terraform.tfstate"
-    region  = "us-east-1"
-    encrypt = true
+    bucket       = "fiapx-tfstate"
+    key          = "${path_relative_to_include()}/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 

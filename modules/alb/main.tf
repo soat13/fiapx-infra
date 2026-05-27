@@ -1,3 +1,8 @@
+resource "random_password" "service_token" {
+  length  = 32
+  special = false
+}
+
 resource "aws_security_group" "alb" {
   name        = "${var.project_name}-alb-sg"
   description = "Security group for ALB"
@@ -111,7 +116,7 @@ resource "aws_lb_listener_rule" "auth_access" {
   condition {
     http_header {
       http_header_name = "X-Service-Token"
-      values           = [var.service_token]
+      values           = [random_password.service_token.result]
     }
   }
 }
@@ -128,7 +133,7 @@ resource "aws_lb_listener_rule" "api_access" {
   condition {
     http_header {
       http_header_name = "X-Service-Token"
-      values           = [var.service_token]
+      values           = [random_password.service_token.result]
     }
   }
 }

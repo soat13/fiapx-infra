@@ -37,7 +37,6 @@ inputs = {
   vpc_id                  = dependency.vpc.outputs.vpc_id
   public_subnet_ids       = dependency.vpc.outputs.public_subnet_ids
   autoscaling_group_names = dependency.node_group.outputs.autoscaling_group_names
-  service_token           = "placeholder-replace-with-api-gateway"
 
   tags = local.tags
 }

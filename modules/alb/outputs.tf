@@ -30,6 +30,6 @@ output "listener_arn" {
 
 output "service_token" {
   description = "Service token for X-Service-Token header"
-  value       = var.service_token
+  value       = random_password.service_token.result
   sensitive   = true
 }
