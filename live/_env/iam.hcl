@@ -14,8 +14,8 @@ inputs = {
 
   cluster_name              = local.cluster_name
   aws_region                = "us-east-1"
-  existing_cluster_role_arn = "arn:aws:iam::409721164017:role/LabRole"
-  existing_node_role_arn    = "arn:aws:iam::409721164017:role/LabRole"
+  existing_cluster_role_arn = "arn:aws:iam::${get_aws_account_id()}:role/LabRole"
+  existing_node_role_arn    = "arn:aws:iam::${get_aws_account_id()}:role/LabRole"
 
   tags = local.tags
 }

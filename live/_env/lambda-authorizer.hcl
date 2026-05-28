@@ -21,7 +21,7 @@ dependency "alb" {
 
 inputs = {
   lambda_zip_path = "${get_terragrunt_dir()}/../../../bin/authorizer.zip"
-  lambda_role_arn = "arn:aws:iam::409721164017:role/LabRole"
+  lambda_role_arn = "arn:aws:iam::${get_aws_account_id()}:role/LabRole"
 
   name = "${local.cluster_name}-authorizer"
 
