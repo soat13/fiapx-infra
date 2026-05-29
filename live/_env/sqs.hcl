@@ -20,15 +20,15 @@ dependency "kms" {
 inputs = {
   queues = {
     "video-uploaded" = {
-      create_dlq        = true
-      kms_master_key_id = dependency.kms.outputs.key_arn
+      kms_master_key_id      = dependency.kms.outputs.key_arn
+      allowed_s3_source_arns = ["arn:aws:s3:::fiapx-${local.env_vars.locals.env}"]
     }
     "process-failed" = {
-      create_dlq        = true
       kms_master_key_id = dependency.kms.outputs.key_arn
     }
     "process-status-changed" = {
       fifo_queue              = true
+      create_dlq              = false
       kms_master_key_id       = dependency.kms.outputs.key_arn
       allowed_sns_source_arns = ["arn:aws:sns:us-east-1:${get_aws_account_id()}:process-status-changed.fifo"]
     }

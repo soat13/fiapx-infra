@@ -39,9 +39,9 @@ jobs:
       AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
 
   terragrunt-apply:
-    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     needs: terragrunt-plan
     uses: ./.github/workflows/terragrunt-apply.yml
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     with:
       environment: ${{ github.event.inputs.environment || 'dev' }}
     secrets:

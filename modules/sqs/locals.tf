@@ -1,6 +1,6 @@
 locals {
   dlq_queues         = { for k, v in var.queues : k => v if v.create_dlq }
-  queues_with_policy = { for k, v in var.queues : k => v if length(v.allowed_sns_source_arns) > 0 }
+  queues_with_policy = { for k, v in var.queues : k => v if length(v.allowed_sns_source_arns) > 0 || length(v.allowed_s3_source_arns) > 0 }
 
   queue_names = { for k, v in var.queues : k => v.fifo_queue ? "${k}.fifo" : k }
   dlq_names   = { for k, v in var.queues : k => v.fifo_queue ? "${k}-dlq.fifo" : "${k}-dlq" }

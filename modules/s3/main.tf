@@ -10,24 +10,18 @@ resource "aws_s3_bucket" "this" {
   )
 }
 
-resource "aws_s3_bucket_versioning" "this" {
+resource "aws_s3_bucket_notification" "this" {
+  count  = var.notification_sqs_arn != null ? 1 : 0
   bucket = aws_s3_bucket.this.id
 
-  versioning_configuration {
-    status = var.enable_versioning ? "Enabled" : "Suspended"
-  }
-}
-
-resource "aws_s3_bucket_lifecycle_configuration" "this" {
-  count  = var.lifecycle_expiration_days != null ? 1 : 0
-  bucket = aws_s3_bucket.this.id
-
-  rule {
-    id     = "expire-objects"
-    status = "Enabled"
-
-    expiration {
-      days = var.lifecycle_expiration_days
+  dynamic "queue" {
+    for_each = length(var.notification_filter_suffixes) > 0 ? var.notification_filter_suffixes : [null]
+    content {
+      id            = queue.value != null ? "video-uploaded-${trimprefix(queue.value, ".")}" : "video-uploaded"
+      queue_arn     = var.notification_sqs_arn
+      events        = ["s3:ObjectCreated:*"]
+      filter_prefix = var.notification_filter_prefix
+      filter_suffix = queue.value
     }
   }
 }
@@ -41,6 +35,14 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
       kms_master_key_id = var.kms_key_arn
     }
   }
+}
+
+resource "aws_s3_object" "folder" {
+  for_each = toset(var.folder_prefixes)
+
+  bucket       = aws_s3_bucket.this.id
+  key          = endswith(each.value, "/") ? each.value : "${each.value}/"
+  content_type = "application/x-directory"
 }
 
 resource "aws_s3_bucket_public_access_block" "this" {

@@ -4,7 +4,6 @@ locals {
   node_min_size    = 2
   node_max_size    = 6
   s3_force_destroy = false
-
   tags = {
     Environment = "prod"
     ManagedBy   = "terragrunt"

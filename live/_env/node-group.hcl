@@ -58,7 +58,7 @@ inputs = {
 
   labels = {
     Environment = local.env
-    ManagedBy   = "terraform"
+    ManagedBy   = "terragrunt"
     Workload    = "general"
   }
 
