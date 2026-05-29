@@ -8,11 +8,12 @@ variable "queues" {
     receive_wait_time_seconds  = optional(number, 0)
     visibility_timeout_seconds = optional(number, 30)
     kms_master_key_id          = optional(string, null)
-    create_dlq                 = optional(bool, false)
+    create_dlq                 = optional(bool, true)
     max_receive_count          = optional(number, 5)
     deduplication_scope        = optional(string, null)
     fifo_throughput_limit      = optional(string, null)
     allowed_sns_source_arns    = optional(list(string), [])
+    allowed_s3_source_arns     = optional(list(string), [])
   }))
   default = {}
 }

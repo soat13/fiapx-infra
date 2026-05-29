@@ -44,25 +44,43 @@ resource "aws_sqs_queue" "dlq" {
   })
 }
 
-resource "aws_sqs_queue_policy" "allow_sns" {
+moved {
+  from = aws_sqs_queue_policy.allow_sns
+  to   = aws_sqs_queue_policy.allow_sources
+}
+
+resource "aws_sqs_queue_policy" "allow_sources" {
   for_each = local.queues_with_policy
 
   queue_url = aws_sqs_queue.this[each.key].id
 
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [
-      {
-        Effect    = "Allow"
-        Principal = { Service = "sns.amazonaws.com" }
-        Action    = "sqs:SendMessage"
-        Resource  = aws_sqs_queue.this[each.key].arn
-        Condition = {
-          ArnEquals = {
-            "aws:SourceArn" = each.value.allowed_sns_source_arns
+    Statement = concat(
+      length(each.value.allowed_sns_source_arns) > 0 ? [
+        {
+          Sid       = "AllowSNS"
+          Effect    = "Allow"
+          Principal = { Service = "sns.amazonaws.com" }
+          Action    = "sqs:SendMessage"
+          Resource  = aws_sqs_queue.this[each.key].arn
+          Condition = {
+            ArnEquals = { "aws:SourceArn" = each.value.allowed_sns_source_arns }
           }
         }
-      }
-    ]
+      ] : [],
+      length(each.value.allowed_s3_source_arns) > 0 ? [
+        {
+          Sid       = "AllowS3"
+          Effect    = "Allow"
+          Principal = { Service = "s3.amazonaws.com" }
+          Action    = "sqs:SendMessage"
+          Resource  = aws_sqs_queue.this[each.key].arn
+          Condition = {
+            ArnEquals = { "aws:SourceArn" = each.value.allowed_s3_source_arns }
+          }
+        }
+      ] : []
+    )
   })
 }

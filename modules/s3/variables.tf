@@ -3,20 +3,8 @@ variable "bucket_name" {
   type        = string
 }
 
-variable "lifecycle_expiration_days" {
-  description = "Number of days after which objects expire (null to disable lifecycle)"
-  type        = number
-  default     = null
-}
-
-variable "enable_versioning" {
-  description = "Enable versioning on the bucket"
-  type        = bool
-  default     = false
-}
-
 variable "kms_key_arn" {
-  description = "KMS key ARN for server-side encryption (null for SSE-S3 AES256)"
+  description = "KMS key ARN for server-side encryption"
   type        = string
   default     = null
 }
@@ -31,4 +19,28 @@ variable "tags" {
   description = "A map of tags to assign to the resource"
   type        = map(string)
   default     = {}
+}
+
+variable "notification_sqs_arn" {
+  description = "SQS queue ARN to receive S3 event notifications"
+  type        = string
+  default     = null
+}
+
+variable "notification_filter_prefix" {
+  description = "Object key prefix filter for S3 event notifications"
+  type        = string
+  default     = null
+}
+
+variable "folder_prefixes" {
+  description = "Zero-byte placeholder objects to create (e.g. [\"users/\"]) so the prefix exists in console before any data is written"
+  type        = list(string)
+  default     = []
+}
+
+variable "notification_filter_suffixes" {
+  description = "Object key suffix filters for S3 event notifications — one queue entry per suffix. Use to restrict events to specific file extensions (e.g. [\".mp4\", \".avi\"]) so processor outputs do not re-trigger the queue."
+  type        = list(string)
+  default     = []
 }
