@@ -8,23 +8,36 @@ locals {
 }
 
 inputs = {
-  billing_mode = "PAY_PER_REQUEST"
-
-  name     = "users"
-  hash_key = "email"
-
-  attributes = [
-    { name = "email", type = "S" },
-    { name = "user_id", type = "S" }
-  ]
-
-  global_secondary_indexes = [
-    {
-      name            = "user_id-index"
-      hash_key        = "user_id"
-      projection_type = "ALL"
+  tables = {
+    "users" = {
+      hash_key = "id"
+      attributes = [
+        { name = "id", type = "S" },
+        { name = "email", type = "S" }
+      ]
+      global_secondary_indexes = [
+        {
+          name            = "email-index"
+          hash_key        = "email"
+          projection_type = "ALL"
+        }
+      ]
     }
-  ]
+    "videos" = {
+      hash_key = "id"
+      attributes = [
+        { name = "id", type = "S" },
+        { name = "user_id", type = "S" }
+      ]
+      global_secondary_indexes = [
+        {
+          name            = "user_id-index"
+          hash_key        = "user_id"
+          projection_type = "ALL"
+        }
+      ]
+    }
+  }
 
   tags = local.tags
 }

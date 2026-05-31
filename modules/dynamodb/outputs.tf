@@ -1,9 +1,9 @@
-output "arn" {
-  description = "ARN of the DynamoDB table"
-  value       = aws_dynamodb_table.this.arn
+output "arns" {
+  description = "Map of table name to ARN"
+  value       = { for k, v in aws_dynamodb_table.this : k => v.arn }
 }
 
-output "id" {
-  description = "ID of the DynamoDB table"
-  value       = aws_dynamodb_table.this.id
+output "ids" {
+  description = "Map of table name to ID"
+  value       = { for k, v in aws_dynamodb_table.this : k => v.id }
 }
