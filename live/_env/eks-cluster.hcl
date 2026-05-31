@@ -41,7 +41,7 @@ dependency "iam" {
 }
 
 inputs = {
-  kubernetes_version           = "1.30"
+  kubernetes_version           = "1.35"
   endpoint_public_access       = true
   endpoint_public_access_cidrs = ["0.0.0.0/0"]
   enabled_cluster_log_types    = ["api", "audit", "authenticator", "controllerManager", "scheduler"]
