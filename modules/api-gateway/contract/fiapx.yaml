@@ -1,11 +1,11 @@
 openapi: "3.0.3"
 info:
-  title: FIAP-X Auth API
+  title: FIAP-X API
   version: 1.0.0
   description: |-
-    API de autenticação da plataforma FIAP-X.
+    API da plataforma FIAP-X.
 
-    Use `POST /auth/login` para obter um token JWT e informe `Bearer <token>` no
+    Use `POST /users/login` para obter um token JWT e informe `Bearer <token>` no
     cabeçalho `Authorization` ao chamar as rotas protegidas.
 servers:
   - url: /
@@ -13,12 +13,14 @@ servers:
 security:
   - bearerAuth: []
 tags:
-  - name: Auth
-    description: Autenticação e emissão de tokens JWT.
+  - name: Users
+    description: Cadastro e autenticação de usuários.
+  - name: Videos
+    description: Upload e consulta de vídeos.
 paths:
-  /auth/login:
+  /users/login:
     post:
-      tags: [ Auth ]
+      tags: [ Users ]
       summary: Autenticar usuário
       description: Retorna um token JWT válido para acessar as rotas protegidas.
       security: []
@@ -52,7 +54,7 @@ paths:
         "422":
           $ref: "#/components/responses/UnprocessableEntityResponse"
       x-amazon-apigateway-integration:
-        uri: "${load_balancer_uri}/auth/login"
+        uri: "${load_balancer_uri}/users/login"
         responses:
           default:
             statusCode: "200"
@@ -61,9 +63,9 @@ paths:
         type: "http_proxy"
         requestParameters:
           integration.request.header.X-Service-Token: "'${service_token}'"
-  /auth/signup:
+  /users/signup:
     post:
-      tags: [ Auth ]
+      tags: [ Users ]
       summary: Cadastrar usuário
       description: Cria um novo usuário.
       security: []
@@ -94,7 +96,7 @@ paths:
         "422":
           $ref: "#/components/responses/UnprocessableEntityResponse"
       x-amazon-apigateway-integration:
-        uri: "${load_balancer_uri}/auth/signup"
+        uri: "${load_balancer_uri}/users/signup"
         responses:
           default:
             statusCode: "200"
@@ -103,22 +105,46 @@ paths:
         type: "http_proxy"
         requestParameters:
           integration.request.header.X-Service-Token: "'${service_token}'"
-  /auth/validate:
+  /videos/presigned-url:
     get:
-      tags: [ Auth ]
-      summary: Validar token
-      description: Valida o token JWT informado no cabeçalho Authorization.
+      tags: [ Videos ]
+      summary: Obter URL pré-assinada
+      description: Retorna uma URL pré-assinada para upload de vídeo diretamente no S3.
       responses:
         "200":
-          description: Token válido.
+          description: URL pré-assinada gerada com sucesso.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ValidateResponse"
+                $ref: "#/components/schemas/PresignedUrlResponse"
         "401":
           $ref: "#/components/responses/UnauthorizedResponse"
       x-amazon-apigateway-integration:
-        uri: "${load_balancer_uri}/auth/validate"
+        uri: "${load_balancer_uri}/videos/presigned-url"
+        responses:
+          default:
+            statusCode: "200"
+        passthroughBehavior: "when_no_match"
+        httpMethod: "GET"
+        type: "http_proxy"
+        requestParameters:
+          integration.request.header.X-Service-Token: "'${service_token}'"
+  /videos:
+    get:
+      tags: [ Videos ]
+      summary: Listar vídeos
+      description: Retorna todos os vídeos processados ou disponíveis.
+      responses:
+        "200":
+          description: Lista de vídeos recuperada com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideosListResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedResponse"
+      x-amazon-apigateway-integration:
+        uri: "${load_balancer_uri}/videos"
         responses:
           default:
             statusCode: "200"
@@ -223,10 +249,32 @@ components:
         password:
           type: string
           minLength: 8
-    ValidateResponse:
+    PresignedUrlResponse:
       type: object
-      required: [ valid ]
+      required: [ upload_url, video_id ]
       properties:
-        valid:
-          type: boolean
-          example: true
+        upload_url:
+          type: string
+          format: uri
+        video_id:
+          type: string
+          format: uuid
+    Video:
+      type: object
+      required: [ id, title, status, url ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        status:
+          type: string
+          enum: [ processing, completed, failed ]
+        url:
+          type: string
+          format: uri
+    VideosListResponse:
+      type: array
+      items:
+        $ref: "#/components/schemas/Video"
