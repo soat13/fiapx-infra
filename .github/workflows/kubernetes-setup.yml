@@ -18,8 +18,8 @@ env:
   AWS_REGION: us-east-1
 
 jobs:
-  operators-deploy:
-    name: Deploy Keda Operator
+  setup-operators:
+    name: Setup Operators
     runs-on: ubuntu-latest
     permissions:
       contents: read
