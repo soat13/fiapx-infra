@@ -1,11 +1,13 @@
 resource "aws_dynamodb_table" "this" {
-  name         = var.name
-  billing_mode = var.billing_mode
-  hash_key     = var.hash_key
-  range_key    = var.range_key
+  for_each = var.tables
+
+  name         = each.key
+  billing_mode = coalesce(each.value.billing_mode, var.billing_mode)
+  hash_key     = each.value.hash_key
+  range_key    = each.value.range_key
 
   dynamic "attribute" {
-    for_each = var.attributes
+    for_each = each.value.attributes
     content {
       name = attribute.value.name
       type = attribute.value.type
@@ -13,7 +15,7 @@ resource "aws_dynamodb_table" "this" {
   }
 
   dynamic "global_secondary_index" {
-    for_each = var.global_secondary_indexes
+    for_each = each.value.global_secondary_indexes
     content {
       name               = global_secondary_index.value.name
       hash_key           = global_secondary_index.value.hash_key
@@ -25,10 +27,5 @@ resource "aws_dynamodb_table" "this" {
     }
   }
 
-  tags = merge(
-    var.tags,
-    {
-      Name = var.name
-    }
-  )
+  tags = merge(var.tags, { Name = each.key })
 }
