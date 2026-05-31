@@ -59,7 +59,7 @@ jobs:
 
       - name: Deploy Keda
         run: |
-          helm install keda kedacore/keda --namespace keda --create-namespace
-      - name: Deploy Metric Metric-Server
+          helm upgrade --install keda kedacore/keda --namespace keda --create-namespace --version 2.19.0
+      - name: Deploy Metric Server
         run: |
-          helm install metrics-server metrics-server/metrics-server --version 3.13.0 --namespace monitoring --create-namespace
+          helm upgrade --install metrics-server metrics-server/metrics-server --version 3.13.0 --namespace monitoring --create-namespace
