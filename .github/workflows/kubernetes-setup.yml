@@ -13,8 +13,6 @@ on:
         required: true
       AWS_SESSION_TOKEN:
         required: true
-      DD_API_KEY:
-        required: true
 
 env:
   AWS_REGION: us-east-1
@@ -65,4 +63,3 @@ jobs:
       - name: Deploy Metric Metric-Server
         run: |
           helm install metrics-server metrics-server/metrics-server --version 3.13.0 --namespace monitoring --create-namespace
-
