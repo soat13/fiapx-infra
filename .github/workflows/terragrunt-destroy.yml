@@ -12,7 +12,7 @@ on:
           - dev
           - prod
       confirm_destroy:
-        description: 'Digite "CONFIRM" para confirmar a destruicao'
+        description: 'Digite "CONFIRM" para confirmar a destruição'
         required: true
         type: string
 
@@ -23,8 +23,8 @@ concurrency:
 jobs:
   terragrunt-destroy:
     name: Terragrunt Destroy
-    if: github.event.inputs.confirm_destroy == 'CONFIRM'
     runs-on: ubuntu-latest
+    if: github.event.inputs.confirm_destroy == 'CONFIRM'
     permissions:
       contents: read
     defaults:
