@@ -105,27 +105,39 @@ paths:
         type: "http_proxy"
         requestParameters:
           integration.request.header.X-Service-Token: "'${service_token}'"
-  /videos/presigned-url:
-    get:
+  /videos/upload:
+    post:
       tags: [ Videos ]
-      summary: Obter URL pré-assinada
+      summary: Solicitar upload de vídeo
       description: Retorna uma URL pré-assinada para upload de vídeo diretamente no S3.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RequestUploadRequest"
+            example:
+              filename: video.mp4
+              content_type: video/mp4
+              size_bytes: 10485760
       responses:
         "200":
           description: URL pré-assinada gerada com sucesso.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PresignedUrlResponse"
+                $ref: "#/components/schemas/RequestUploadResponse"
         "401":
           $ref: "#/components/responses/UnauthorizedResponse"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntityResponse"
       x-amazon-apigateway-integration:
-        uri: "${load_balancer_uri}/videos/presigned-url"
+        uri: "${load_balancer_uri}/videos/upload"
         responses:
           default:
             statusCode: "200"
         passthroughBehavior: "when_no_match"
-        httpMethod: "GET"
+        httpMethod: "POST"
         type: "http_proxy"
         requestParameters:
           integration.request.header.X-Service-Token: "'${service_token}'"
@@ -133,7 +145,7 @@ paths:
     get:
       tags: [ Videos ]
       summary: Listar vídeos
-      description: Retorna todos os vídeos processados ou disponíveis.
+      description: Retorna os vídeos do usuário autenticado.
       responses:
         "200":
           description: Lista de vídeos recuperada com sucesso.
@@ -152,6 +164,36 @@ paths:
         httpMethod: "GET"
         type: "http_proxy"
         requestParameters:
+          integration.request.header.X-Service-Token: "'${service_token}'"
+  /videos/{id}/download:
+    get:
+      tags: [ Videos ]
+      summary: Baixar vídeo processado
+      description: Redireciona para uma URL pré-assinada do ZIP processado no S3.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "302":
+          description: Redirecionamento para a URL pré-assinada de download.
+        "401":
+          $ref: "#/components/responses/UnauthorizedResponse"
+        "404":
+          $ref: "#/components/responses/NotFoundResponse"
+      x-amazon-apigateway-integration:
+        uri: "${load_balancer_uri}/videos/{id}/download"
+        responses:
+          default:
+            statusCode: "200"
+        passthroughBehavior: "when_no_match"
+        httpMethod: "GET"
+        type: "http_proxy"
+        requestParameters:
+          integration.request.path.id: "method.request.path.id"
           integration.request.header.X-Service-Token: "'${service_token}'"
 components:
   securitySchemes:
@@ -183,6 +225,15 @@ components:
           example:
             code: "400"
             message: invalid JSON body
+    NotFoundResponse:
+      description: Recurso não encontrado ou indisponível.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: "404"
+            message: video not found
     UnprocessableEntityResponse:
       description: Erro de validação dos campos.
       content:
@@ -249,7 +300,19 @@ components:
         password:
           type: string
           minLength: 8
-    PresignedUrlResponse:
+    RequestUploadRequest:
+      type: object
+      properties:
+        filename:
+          type: string
+          example: video.mp4
+        content_type:
+          type: string
+          example: video/mp4
+        size_bytes:
+          type: integer
+          format: int64
+    RequestUploadResponse:
       type: object
       required: [ upload_url, video_id ]
       properties:
@@ -261,7 +324,7 @@ components:
           format: uuid
     Video:
       type: object
-      required: [ id, title, status, url ]
+      required: [ id, title, status ]
       properties:
         id:
           type: string
@@ -270,10 +333,9 @@ components:
           type: string
         status:
           type: string
-          enum: [ processing, completed, failed ]
-        url:
-          type: string
-          format: uri
+          enum: [ pending, processing, completed, failed ]
+        frame_count:
+          type: integer
     VideosListResponse:
       type: array
       items:
