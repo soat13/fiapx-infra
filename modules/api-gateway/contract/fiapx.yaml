@@ -140,6 +140,7 @@ paths:
         httpMethod: "POST"
         type: "http_proxy"
         requestParameters:
+          integration.request.header.X-User-Id: "context.authorizer.userId"
           integration.request.header.X-Service-Token: "'${service_token}'"
   /videos:
     get:
@@ -164,6 +165,7 @@ paths:
         httpMethod: "GET"
         type: "http_proxy"
         requestParameters:
+          integration.request.header.X-User-Id: "context.authorizer.userId"
           integration.request.header.X-Service-Token: "'${service_token}'"
   /videos/{id}/download:
     get:
@@ -194,6 +196,7 @@ paths:
         type: "http_proxy"
         requestParameters:
           integration.request.path.id: "method.request.path.id"
+          integration.request.header.X-User-Id: "context.authorizer.userId"
           integration.request.header.X-Service-Token: "'${service_token}'"
 components:
   securitySchemes:
