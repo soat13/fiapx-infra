@@ -83,6 +83,15 @@ resource "aws_security_group" "node" {
   )
 }
 
+# Security Group Rule: Allow communication between EKS nodes and pods
+resource "aws_vpc_security_group_ingress_rule" "eks_nodes_internal" {
+  security_group_id            = aws_security_group.node.id
+  referenced_security_group_id = aws_security_group.node.id
+  ip_protocol                  = "-1"
+
+  description = "Allow communication between EKS nodes and pods"
+}
+
 # Security Group Rule: Allow cluster to communicate with nodes
 resource "aws_security_group_rule" "cluster_to_node" {
   type                     = "ingress"
