@@ -71,8 +71,12 @@ func HandleRequest(ctx context.Context, event events.APIGatewayCustomAuthorizerR
 		return generatePolicy("user", "Deny", event.MethodArn), errors.New("Unauthorized")
 	}
 
+	userID, _ := result["user_id"].(string)
+
 	wildcardResource := getWildcardResource(event.MethodArn)
-	return generatePolicy("authorized-user", "Allow", wildcardResource), nil
+	resp := generatePolicy("authorized-user", "Allow", wildcardResource)
+	resp.Context = map[string]interface{}{"userId": userID}
+	return resp, nil
 }
 
 func getWildcardResource(methodArn string) string {
