@@ -7,7 +7,7 @@ remote_state {
   }
 
   config = {
-    bucket       = "fiapx-tfstate"
+    bucket       = "fiapx-tfstate-${get_aws_account_id()}-us-east-1-an"
     key          = "${path_relative_to_include()}/terraform.tfstate"
     region       = "us-east-1"
     encrypt      = true
