@@ -89,10 +89,18 @@ fiapx-infra/
 │
 ├── .github/
 │   └── workflows/
-│       ├── ci-cd.yml                 # Orquestrador: sonar → plan → apply
+│       ├── ci-cd.yml                 # Orquestrador: sonar → plan → apply → kubernetes-setup
 │       ├── sonar-scan.yml            # SonarCloud
 │       ├── terragrunt-plan.yml       # Plan reutilizável
-│       └── terragrunt-apply.yml      # Apply reutilizável (só em main)
+│       ├── terragrunt-apply.yml      # Apply reutilizável (só em main)
+│       ├── terragrunt-destroy.yml    # Destroy manual (workflow_dispatch + confirmação)
+│       └── kubernetes-setup.yml      # Configura kubectl, instala KEDA e Metrics Server
+│
+├── bin/                              # Lambda Authorizer (Go module standalone)
+│   ├── lambda-authorizer.go          # Custom authorizer: valida JWT via /auth/validate
+│   ├── go.mod
+│   ├── go.sum
+│   └── authorizer.zip                # Artefato compilado consumido pelo módulo Terraform
 │
 ├── modules/                          # Módulos Terraform
 │   ├── vpc/
@@ -141,4 +149,16 @@ Depende de `sonar-scan`. Passos:
 7. `terragrunt run --all plan`
 
 #### **3. terragrunt-apply**
-Depende de `terragrunt-plan`. Apenas na branch `main`. Executa `terragrunt run --all apply` no ambiente alvo.
+Depende de `terragrunt-plan`. Apenas na branch `main` ou `workflow_dispatch`. Executa `terragrunt run --all apply` no ambiente alvo.
+
+#### **4. kubernetes-setup**
+Depende de `terragrunt-apply`. Apenas na branch `main` ou `workflow_dispatch`. Passos:
+1. Checkout
+2. Configuração de credenciais AWS
+3. `aws eks update-kubeconfig` para o cluster do ambiente
+4. Instalação do Helm
+5. Deploy do **KEDA**
+6. Deploy do **Metrics Server**
+
+#### **[Manual] terragrunt-destroy**
+Acionado apenas via `workflow_dispatch`. Requer campo `confirm_destroy = "CONFIRM"`. Executa `terragrunt run --all --non-interactive destroy` no ambiente selecionado.
