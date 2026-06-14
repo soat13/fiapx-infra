@@ -26,7 +26,7 @@ inputs = {
   name = "${local.cluster_name}-authorizer"
 
   env_vars = {
-    AUTH_API_URL  = "${dependency.alb.outputs.dns_name}/auth/validate"
+    AUTH_API_URL  = "${dependency.alb.outputs.dns_name}/users/validate"
     SERVICE_TOKEN = dependency.alb.outputs.service_token
   }
 

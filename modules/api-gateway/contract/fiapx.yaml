@@ -63,6 +63,33 @@ paths:
         type: "http_proxy"
         requestParameters:
           integration.request.header.X-Service-Token: "'${service_token}'"
+    options:
+      tags: [ Users ]
+      summary: CORS preflight
+      security: []
+      responses:
+        "200":
+          description: CORS preflight
+          headers:
+            Access-Control-Allow-Origin:
+              schema: { type: string }
+            Access-Control-Allow-Methods:
+              schema: { type: string }
+            Access-Control-Allow-Headers:
+              schema: { type: string }
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: "{\"statusCode\": 200}"
+        responses:
+          default:
+            statusCode: "200"
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
+            responseTemplates:
+              application/json: ""
   /users/signup:
     post:
       tags: [ Users ]
@@ -105,6 +132,33 @@ paths:
         type: "http_proxy"
         requestParameters:
           integration.request.header.X-Service-Token: "'${service_token}'"
+    options:
+      tags: [ Users ]
+      summary: CORS preflight
+      security: []
+      responses:
+        "200":
+          description: CORS preflight
+          headers:
+            Access-Control-Allow-Origin:
+              schema: { type: string }
+            Access-Control-Allow-Methods:
+              schema: { type: string }
+            Access-Control-Allow-Headers:
+              schema: { type: string }
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: "{\"statusCode\": 200}"
+        responses:
+          default:
+            statusCode: "200"
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
+            responseTemplates:
+              application/json: ""
   /videos/upload:
     post:
       tags: [ Videos ]
@@ -142,6 +196,33 @@ paths:
         requestParameters:
           integration.request.header.X-User-Id: "context.authorizer.userId"
           integration.request.header.X-Service-Token: "'${service_token}'"
+    options:
+      tags: [ Videos ]
+      summary: CORS preflight
+      security: []
+      responses:
+        "200":
+          description: CORS preflight
+          headers:
+            Access-Control-Allow-Origin:
+              schema: { type: string }
+            Access-Control-Allow-Methods:
+              schema: { type: string }
+            Access-Control-Allow-Headers:
+              schema: { type: string }
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: "{\"statusCode\": 200}"
+        responses:
+          default:
+            statusCode: "200"
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
+            responseTemplates:
+              application/json: ""
   /videos:
     get:
       tags: [ Videos ]
@@ -167,6 +248,33 @@ paths:
         requestParameters:
           integration.request.header.X-User-Id: "context.authorizer.userId"
           integration.request.header.X-Service-Token: "'${service_token}'"
+    options:
+      tags: [ Videos ]
+      summary: CORS preflight
+      security: []
+      responses:
+        "200":
+          description: CORS preflight
+          headers:
+            Access-Control-Allow-Origin:
+              schema: { type: string }
+            Access-Control-Allow-Methods:
+              schema: { type: string }
+            Access-Control-Allow-Headers:
+              schema: { type: string }
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: "{\"statusCode\": 200}"
+        responses:
+          default:
+            statusCode: "200"
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
+            responseTemplates:
+              application/json: ""
   /videos/{id}/download:
     get:
       tags: [ Videos ]
@@ -198,6 +306,52 @@ paths:
           integration.request.path.id: "method.request.path.id"
           integration.request.header.X-User-Id: "context.authorizer.userId"
           integration.request.header.X-Service-Token: "'${service_token}'"
+    options:
+      tags: [ Videos ]
+      summary: CORS preflight
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: CORS preflight
+          headers:
+            Access-Control-Allow-Origin:
+              schema: { type: string }
+            Access-Control-Allow-Methods:
+              schema: { type: string }
+            Access-Control-Allow-Headers:
+              schema: { type: string }
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: "{\"statusCode\": 200}"
+        responses:
+          default:
+            statusCode: "200"
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
+            responseTemplates:
+              application/json: ""
+# CORS headers on gateway-generated error responses (authorizer 401/403, 4XX/5XX),
+# so the browser sees the real status instead of a CORS failure.
+x-amazon-apigateway-gateway-responses:
+  DEFAULT_4XX:
+    responseParameters:
+      gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
+      gatewayresponse.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
+      gatewayresponse.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
+  DEFAULT_5XX:
+    responseParameters:
+      gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
+      gatewayresponse.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
+      gatewayresponse.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
 components:
   securitySchemes:
     bearerAuth:

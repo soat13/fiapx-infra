@@ -19,7 +19,7 @@ var serviceToken string
 func init() {
 	authEndpoint = os.Getenv("AUTH_API_URL")
 	if authEndpoint == "" {
-		authEndpoint = "http://oficina-auth:8000/auth/validate"
+		authEndpoint = "http://oficina-auth:8000/users/validate"
 	}
 	serviceToken = os.Getenv("SERVICE_TOKEN")
 }
