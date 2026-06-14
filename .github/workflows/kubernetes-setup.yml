@@ -53,13 +53,11 @@ jobs:
         run: |
           helm repo add kedacore https://kedacore.github.io/charts 
           helm repo update
-      - name: Add Metric-Server helm Repositoy
-        run: |
-          helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/
 
       - name: Deploy Keda
         run: |
           helm upgrade --install keda kedacore/keda --namespace keda --create-namespace --version 2.19.0
-      - name: Deploy Metric Server
+      - name: configure App Space
         run: |
-          helm upgrade --install metrics-server metrics-server/metrics-server --version 3.13.0 --namespace monitoring --create-namespace
+          kubectl create ns fiapx --dry-run=client -o yaml | kubectl apply -f -
+          kubectl label ns fiapx=fiapx
