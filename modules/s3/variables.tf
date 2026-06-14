@@ -44,3 +44,9 @@ variable "notification_filter_suffixes" {
   type        = list(string)
   default     = []
 }
+
+variable "cors_allowed_origins" {
+  description = "Browser origins allowed to PUT/GET objects via presigned URLs (CORS). Empty list disables the CORS configuration."
+  type        = list(string)
+  default     = []
+}

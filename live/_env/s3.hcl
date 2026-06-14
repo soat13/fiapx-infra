@@ -3,9 +3,10 @@ terraform {
 }
 
 locals {
-  env_vars = read_terragrunt_config(find_in_parent_folders("env.hcl"))
-  env      = local.env_vars.locals.env
-  tags     = local.env_vars.locals.tags
+  env_vars         = read_terragrunt_config(find_in_parent_folders("env.hcl"))
+  env              = local.env_vars.locals.env
+  tags             = local.env_vars.locals.tags
+  frontend_origins = local.env_vars.locals.frontend_origins
 }
 
 dependency "sqs" {
@@ -40,6 +41,8 @@ inputs = {
   notification_filter_prefix   = "users/"
   notification_sqs_arn         = dependency.sqs.outputs.queue_arns["video-uploaded"]
   notification_filter_suffixes = [".mp4", ".avi", ".mov", ".mkv", ".wmv", ".flv", ".webm"]
+
+  cors_allowed_origins = local.frontend_origins
 
   tags = local.tags
 }

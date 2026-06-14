@@ -41,7 +41,7 @@ Application Load Balancer interno encadeado pelo API Gateway, rotas baseadas em 
 REST API pública integrada ao ALB via HTTP proxy. Injeta header `X-Service-Token` e integra com o Lambda Authorizer.
 
 #### 8. **Lambda Authorizer** (`modules/lambda-authorizer`)
-Custom Authorizer que valida JWT chamando `/auth/validate` do serviço `fiapx-auth` via ALB.
+Custom Authorizer que valida JWT chamando `/users/validate` do serviço `fiapx-auth` via ALB.
 
 #### 9. **SNS** (`modules/sns`)
 Tópicos pub/sub para fan-out de eventos. Filtros aplicados no nível da subscrição (ex.: `Falha`).
@@ -98,7 +98,7 @@ fiapx-infra/
 │       └── kubernetes-setup.yml      # Configura kubectl, instala KEDA e Metrics Server
 │
 ├── bin/                              # Lambda Authorizer (Go module standalone)
-│   ├── lambda-authorizer.go          # Custom authorizer: valida JWT via /auth/validate
+│   ├── lambda-authorizer.go          # Custom authorizer: valida JWT via /users/validate
 │   ├── go.mod
 │   ├── go.sum
 │   └── authorizer.zip                # Artefato compilado consumido pelo módulo Terraform
