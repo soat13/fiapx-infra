@@ -32,7 +32,7 @@ dependency "kms" {
 }
 
 inputs = {
-  bucket_name   = "fiapx-${local.env}-1"
+  bucket_name   = "fiapx-${local.env}-any"
   force_destroy = local.env_vars.locals.s3_force_destroy
   kms_key_arn   = dependency.kms.outputs.key_arn
 
