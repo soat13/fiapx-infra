@@ -60,4 +60,4 @@ jobs:
       - name: configure App Space
         run: |
           kubectl create ns fiapx --dry-run=client -o yaml | kubectl apply -f -
-          kubectl label ns fiapx=fiapx
+          kubectl label namespace fiapx name=fiapx --overwrite
