@@ -36,3 +36,8 @@ variable "autoscaling_group_names" {
   type        = list(string)
   default     = []
 }
+
+variable "node_security_group_id" {
+  description = "EKS node security group ID. The ALB is granted ingress to the service NodePorts on this SG so nodes are reachable only through the ALB."
+  type        = string
+}

@@ -138,6 +138,24 @@ resource "aws_lb_listener_rule" "api_access" {
   }
 }
 
+resource "aws_vpc_security_group_ingress_rule" "alb_to_app_nodeport" {
+  security_group_id            = var.node_security_group_id
+  referenced_security_group_id = aws_security_group.alb.id
+  from_port                    = var.node_port
+  to_port                      = var.node_port
+  ip_protocol                  = "tcp"
+  description                  = "Allow ALB to reach the app NodePort"
+}
+
+resource "aws_vpc_security_group_ingress_rule" "alb_to_auth_nodeport" {
+  security_group_id            = var.node_security_group_id
+  referenced_security_group_id = aws_security_group.alb.id
+  from_port                    = var.auth_node_port
+  to_port                      = var.auth_node_port
+  ip_protocol                  = "tcp"
+  description                  = "Allow ALB to reach the auth NodePort"
+}
+
 resource "aws_autoscaling_attachment" "app" {
   count                  = length(var.autoscaling_group_names)
   autoscaling_group_name = var.autoscaling_group_names[count.index]
