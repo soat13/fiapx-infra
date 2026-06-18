@@ -51,14 +51,6 @@ resource "aws_security_group" "node" {
   }
 
   ingress {
-    description = "VPC Network"
-    from_port   = 0
-    to_port     = 65535
-    protocol    = "tcp"
-    cidr_blocks = [var.vpc_cidr]
-  }
-
-  ingress {
     description     = "Allow pods to communicate with cluster API"
     from_port       = 443
     to_port         = 443

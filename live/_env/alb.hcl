@@ -29,6 +29,16 @@ dependency "node_group" {
   mock_outputs_allowed_terraform_commands = ["validate", "plan"]
 }
 
+dependency "eks_cluster" {
+  config_path = "../eks-cluster"
+
+  mock_outputs = {
+    node_security_group_id = "sg-mock-node"
+  }
+
+  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+}
+
 inputs = {
   node_port      = 30007
   auth_node_port = 30008
@@ -37,6 +47,7 @@ inputs = {
   vpc_id                  = dependency.vpc.outputs.vpc_id
   public_subnet_ids       = dependency.vpc.outputs.public_subnet_ids
   autoscaling_group_names = dependency.node_group.outputs.autoscaling_group_names
+  node_security_group_id  = dependency.eks_cluster.outputs.node_security_group_id
 
   tags = local.tags
 }
