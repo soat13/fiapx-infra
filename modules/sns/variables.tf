@@ -8,6 +8,8 @@ variable "topics" {
     subscriptions = optional(map(object({
       endpoint             = string
       raw_message_delivery = optional(bool, true)
+      filter_policy        = optional(string, null)
+      filter_policy_scope  = optional(string, null)
     })), {})
   }))
   default = {}

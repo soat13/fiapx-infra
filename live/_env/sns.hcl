@@ -13,6 +13,7 @@ dependency "sqs" {
   mock_outputs = {
     queue_arns = {
       "process-status-changed" = "arn:aws:sqs:us-east-1:000000000000:process-status-changed.fifo"
+      "process-failed"         = "arn:aws:sqs:us-east-1:000000000000:process-failed.fifo"
     }
   }
 
@@ -37,6 +38,11 @@ inputs = {
       subscriptions = {
         "process-status-changed" = {
           endpoint = dependency.sqs.outputs.queue_arns["process-status-changed"]
+        }
+        "process-failed" = {
+          endpoint            = dependency.sqs.outputs.queue_arns["process-failed"]
+          filter_policy       = jsonencode({ status = ["failed"] })
+          filter_policy_scope = "MessageBody"
         }
       }
     }
