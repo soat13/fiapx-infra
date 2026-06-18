@@ -29,4 +29,6 @@ resource "aws_sns_topic_subscription" "this" {
   endpoint  = each.value.endpoint
 
   raw_message_delivery = each.value.raw_message_delivery
+  filter_policy        = each.value.filter_policy
+  filter_policy_scope  = each.value.filter_policy_scope
 }
