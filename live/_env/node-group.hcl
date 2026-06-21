@@ -52,7 +52,7 @@ inputs = {
   node_role_arn          = dependency.iam.outputs.eks_node_role_arn
   subnet_ids             = dependency.vpc.outputs.private_subnet_ids
   node_security_group_id = dependency.eks_cluster.outputs.node_security_group_id
-  desired_size           = 2
+  desired_size           = 1
   max_size               = local.env_vars.locals.node_max_size
   min_size               = local.env_vars.locals.node_min_size
 
