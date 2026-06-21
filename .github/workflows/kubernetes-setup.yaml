@@ -1,0 +1,65 @@
+name: Kubernetes setup
+
+on:
+    workflow_call:
+        inputs:
+            cluster_name:
+                required: true
+                type: string
+        secrets:
+            AWS_ACCESS_KEY_ID:
+                required: true
+            AWS_SECRET_ACCESS_KEY:
+                required: true
+            AWS_SESSION_TOKEN:
+                required: true
+
+env:
+    AWS_REGION: us-east-1
+
+jobs:
+    setup-operators:
+        name: Setup Operators
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        env:
+            CLUSTER_NAME: ${{ inputs.cluster_name }}
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+            - name: Configure AWS Credentials
+              uses: aws-actions/configure-aws-credentials@ec61189d14ec14c8efccab744f656cffd0e33f37
+              with:
+                  aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+                  aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+                  aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+                  aws-region: ${{ env.AWS_REGION }}
+
+            - name: Update kubeconfig
+              run: |
+                  aws eks update-kubeconfig \
+                      --name "$CLUSTER_NAME" \
+                      --region "$AWS_REGION"
+
+            - name: Install Helm
+              uses: azure/setup-helm@dda3372f752e03dde6b3237bc9431cdc2f7a02a2 # v5.0.0
+              with:
+                  version: v4.1.0
+
+            - name: Add Keda helm repository
+              run: |
+                  helm repo add kedacore https://kedacore.github.io/charts
+                  helm repo update
+
+            - name: Deploy Keda
+              run: |
+                  helm upgrade --install keda kedacore/keda --namespace keda --create-namespace --version 2.19.0
+
+            - name: configure App Space
+              run: |
+                  kubectl create ns fiapx --dry-run=client -o yaml | kubectl apply -f -
+                  kubectl label namespace fiapx name=fiapx --overwrite

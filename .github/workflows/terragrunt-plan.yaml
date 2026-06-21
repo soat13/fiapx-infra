@@ -1,0 +1,75 @@
+name: Terragrunt Plan
+
+on:
+    workflow_call:
+        inputs:
+            environment:
+                required: false
+                type: string
+                default: dev
+        secrets:
+            AWS_ACCESS_KEY_ID:
+                required: true
+            AWS_SECRET_ACCESS_KEY:
+                required: true
+            AWS_SESSION_TOKEN:
+                required: true
+
+env:
+    AWS_REGION: us-east-1
+    TF_VERSION: 1.14.2
+    TG_VERSION: 1.0.5
+
+jobs:
+    terragrunt-plan:
+        name: Terragrunt Plan
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        permissions:
+            contents: read
+        defaults:
+            run:
+                working-directory: live/${{ inputs.environment }}
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+            - name: Setup Terraform
+              uses: hashicorp/setup-terraform@5e8dbf3c6d9deaf4193ca7a8fb23f2ac83bb6c85
+              with:
+                  terraform_version: ${{ env.TF_VERSION }}
+                  terraform_wrapper: false
+
+            - name: Get Terraform path
+              id: tf-path
+              run: echo "path=$(which terraform)" >> $GITHUB_OUTPUT
+
+            - name: Setup Terragrunt
+              uses: gruntwork-io/terragrunt-action@4ed5b7344c80315e5357f28f36159fc980bc2d5a # v3
+              with:
+                  tg_version: ${{ env.TG_VERSION }}
+                  tf_path: ${{ steps.tf-path.outputs.path }}
+
+            - name: Configure AWS Credentials
+              uses: aws-actions/configure-aws-credentials@ec61189d14ec14c8efccab744f656cffd0e33f37
+              with:
+                  aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+                  aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+                  aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+                  aws-region: ${{ env.AWS_REGION }}
+
+            - name: Terragrunt HCL Format Check
+              run: terragrunt hcl format --check
+              working-directory: .
+
+            - name: Terraform Format Check
+              run: terraform fmt -check -recursive modules
+              working-directory: .
+
+            - name: Terragrunt Validate
+              run: terragrunt hcl validate --working-dir live
+              working-directory: .
+
+            - name: Terragrunt Plan
+              run: terragrunt run --all --non-interactive plan
