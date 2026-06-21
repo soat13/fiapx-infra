@@ -33,7 +33,7 @@ variable "ami_type" {
 variable "capacity_type" {
   description = "Capacity type for the node group (ON_DEMAND or SPOT)"
   type        = string
-  default     = "ON_DEMAND"
+  default     = "SPOT"
 }
 
 variable "disk_size" {
