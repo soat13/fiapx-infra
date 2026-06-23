@@ -13,7 +13,7 @@ dependency "sqs" {
   mock_outputs = {
     queue_arns = {
       "process-status-changed" = "arn:aws:sqs:us-east-1:000000000000:process-status-changed.fifo"
-      "process-failed"         = "arn:aws:sqs:us-east-1:000000000000:process-failed.fifo"
+      "process-failed"         = "arn:aws:sqs:us-east-1:000000000000:process-failed"
     }
   }
 
