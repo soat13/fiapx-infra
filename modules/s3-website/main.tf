@@ -59,3 +59,21 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
     }
   }
 }
+
+resource "aws_s3_object" "runtime_config" {
+  bucket = aws_s3_bucket.this.id
+  key    = "js/core/runtime-config.js"
+
+  content = templatefile("${path.module}/templates/runtime-config.js.tftpl", {
+    auth_base_url = var.auth_base_url
+    api_base_url  = var.api_base_url
+  })
+  content_type = "application/javascript"
+
+  etag = md5(templatefile("${path.module}/templates/runtime-config.js.tftpl", {
+    auth_base_url = var.auth_base_url
+    api_base_url  = var.api_base_url
+  }))
+
+  depends_on = [aws_s3_bucket_policy.this]
+}
