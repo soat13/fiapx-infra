@@ -21,6 +21,16 @@ variable "error_document" {
   default     = "index.html"
 }
 
+variable "auth_base_url" {
+  description = "Public base URL for the auth API (injected into runtime-config.js)"
+  type        = string
+}
+
+variable "api_base_url" {
+  description = "Public base URL for the video API (injected into runtime-config.js)"
+  type        = string
+}
+
 variable "tags" {
   description = "A map of tags to assign to the resource"
   type        = map(string)
