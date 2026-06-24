@@ -15,7 +15,8 @@ dependency "api_gateway" {
     invoke_url = "https://mock-api-id.execute-api.us-east-1.amazonaws.com/${local.env}"
   }
 
-  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "destroy"]
 }
 
 inputs = {

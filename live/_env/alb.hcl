@@ -16,7 +16,8 @@ dependency "vpc" {
     public_subnet_ids = ["subnet-mock-1", "subnet-mock-2"]
   }
 
-  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "destroy"]
 }
 
 dependency "node_group" {
@@ -26,7 +27,8 @@ dependency "node_group" {
     autoscaling_group_names = ["mock-asg"]
   }
 
-  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "destroy"]
 }
 
 dependency "eks_cluster" {
@@ -36,7 +38,8 @@ dependency "eks_cluster" {
     node_security_group_id = "sg-mock-node"
   }
 
-  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "destroy"]
 }
 
 inputs = {

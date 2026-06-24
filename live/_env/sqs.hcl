@@ -14,7 +14,8 @@ dependency "kms" {
     key_arn = "arn:aws:kms:us-east-1:000000000000:key/mock-key-id"
   }
 
-  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "destroy"]
 }
 
 inputs = {

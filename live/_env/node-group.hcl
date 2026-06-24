@@ -16,7 +16,8 @@ dependency "eks_cluster" {
     node_security_group_id = "sg-mock"
   }
 
-  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "destroy"]
 }
 
 dependency "iam" {
@@ -26,7 +27,8 @@ dependency "iam" {
     eks_node_role_arn = "arn:aws:iam::000000000000:role/MockRole"
   }
 
-  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "destroy"]
 }
 
 dependency "vpc" {
@@ -36,7 +38,8 @@ dependency "vpc" {
     private_subnet_ids = ["subnet-mock-1", "subnet-mock-2"]
   }
 
-  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "destroy"]
 }
 
 inputs = {
