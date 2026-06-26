@@ -62,3 +62,15 @@ jobs:
             AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
             AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
             AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+
+    datadog-deploy:
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        needs: kubernetes-setup
+        uses: ./.github/workflows/datadog-deploy.yaml
+        with:
+            cluster_name: fiapx-eks-${{ github.event.inputs.environment || 'dev' }}
+        secrets:
+            AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+            DD_API_KEY: ${{ secrets.DD_API_KEY }}
