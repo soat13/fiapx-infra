@@ -2,6 +2,7 @@
 resource "random_string" "this" {
   length  = 4
   special = false
+  lower   = true
 }
 
 resource "aws_s3_bucket" "this" { # NOSONAR - access logging not required for public static-website bucket
