@@ -1,5 +1,11 @@
+
+resource "random_string" "this" {
+  length  = 4
+  special = false
+}
+
 resource "aws_s3_bucket" "this" { # NOSONAR - access logging not required for public static-website bucket
-  bucket        = var.bucket_name
+  bucket        = "${var.bucket_name}-${random_string.this.result}"
   force_destroy = var.force_destroy
 
   tags = merge(
