@@ -21,7 +21,7 @@ inputs = {
   queues = {
     "video-uploaded" = {
       kms_master_key_id      = dependency.kms.outputs.key_arn
-      allowed_s3_source_arns = ["arn:aws:s3:::fiapx-${local.env_vars.locals.env}-any"]
+      allowed_s3_source_arns = ["arn:aws:s3:::fiapx-${local.env_vars.locals.env}-anya"]
     }
     "process-failed" = {
       kms_master_key_id       = dependency.kms.outputs.key_arn
