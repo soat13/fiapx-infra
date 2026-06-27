@@ -19,7 +19,7 @@ dependency "api_gateway" {
 }
 
 inputs = {
-  bucket_name   = "fiapx-${local.env}-web"
+  bucket_name   = "fiapx-${local.env}-website"
   force_destroy = local.env_vars.locals.s3_force_destroy
 
   # Single API Gateway fronts both /users/* and /videos/*, so both bases are the same invoke URL.
