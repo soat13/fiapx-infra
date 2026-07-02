@@ -87,7 +87,7 @@ paths:
             responseParameters:
               method.response.header.Access-Control-Allow-Origin: "'*'"
               method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
-              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
             responseTemplates:
               application/json: ""
   /users/signup:
@@ -156,7 +156,7 @@ paths:
             responseParameters:
               method.response.header.Access-Control-Allow-Origin: "'*'"
               method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
-              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
             responseTemplates:
               application/json: ""
   /videos/upload:
@@ -220,7 +220,7 @@ paths:
             responseParameters:
               method.response.header.Access-Control-Allow-Origin: "'*'"
               method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
-              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
             responseTemplates:
               application/json: ""
   /videos:
@@ -272,7 +272,7 @@ paths:
             responseParameters:
               method.response.header.Access-Control-Allow-Origin: "'*'"
               method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
-              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
             responseTemplates:
               application/json: ""
   /videos/{id}/download:
@@ -336,7 +336,7 @@ paths:
             responseParameters:
               method.response.header.Access-Control-Allow-Origin: "'*'"
               method.response.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
-              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
             responseTemplates:
               application/json: ""
 # CORS headers on gateway-generated error responses (authorizer 401/403, 4XX/5XX),
@@ -346,12 +346,12 @@ x-amazon-apigateway-gateway-responses:
     responseParameters:
       gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
       gatewayresponse.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
-      gatewayresponse.header.Access-Control-Allow-Headers: "'Content-Type,Authorization'"
+      gatewayresponse.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
   DEFAULT_5XX:
     responseParameters:
       gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
       gatewayresponse.header.Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
-      gatewayresponse.header.Access-Control-Allow-Headers: "'Content-Type,Authorization'"
+      gatewayresponse.header.Access-Control-Allow-Headers: "'Content-Type,Authorization,X-User-Id'"
 components:
   securitySchemes:
     bearerAuth:
