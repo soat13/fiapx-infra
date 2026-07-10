@@ -1,5 +1,4 @@
 # fiapx-infra
---- so reexecutando o pipeline ---
 
 ## Visão Geral
 
