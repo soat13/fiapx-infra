@@ -6,6 +6,14 @@ Infraestrutura AWS do sistema **FIAP X**, provisionada via **Terraform** orquest
 
 Arquitetura event-driven: upload direto a S3 via URL pré-assinada → evento S3 → SQS → worker `ffmpeg` no EKS → SNS com fan-out para SQS de atualização e SQS.
 
+## Desenho da Arquitetura
+
+### Diagrama de Componentes
+![Diagrama de Componentes](docs/diagrama_de_componentes.svg)
+
+### Fluxograma da Solução
+![Fluxograma da Solução](docs/fluxograma_da_solucao.jpeg)
+
 ## Infraestrutura
 
 ### Pré-requisitos
